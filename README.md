@@ -82,6 +82,9 @@ interface AbstractNoteFactory {
 }
 
 class NoteFactory{
+    - INSTANCE: NoteFactory
+    - NoteFactory()
+    + getInstance(): NoteFactory
     +  createRest(value: NoteValue): Note
     +  createNote(pitch: NotePitch, value: NoteValue): Note
     +  createDottedNote(note: Note): null
@@ -158,6 +161,9 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
 }
 
 class PureToneSynthesizer {
+    - INSTANCE: PureToneSynthesizer
+    - PureToneSynthesizer()
+    + getInstance(): PureToneSynthesizer
     +synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
