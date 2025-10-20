@@ -89,8 +89,28 @@ class NoteFactory{
     +  createTiedNotes(notes: Note[]): null
     +  createTiedNotes(notes: List<Note>): null
 }
+class Rest implements Note {
+    - value: NoteValue
 
+    + Rest(value: NoteValue)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+    + getValue(): NoteValue
+    + toString(): String
+}
+class ImplementNote implements Note {
+    - notePitch: NotePitch
+    - noteValue: NoteValue
 
+    + ImplementNote(notePitch: NotePitch, noteValue: NoteValue)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+}
+
+ImplementNote ..|> Note
+ImplementNote --> NotePitch
+ImplementNote --> NoteValue
+Rest ..|> Note
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
 NoteFactory <|.. AbstractNoteFactory
@@ -137,6 +157,11 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
     + getSamples(): double[]
 }
 
+class PureToneSynthesizer {
+    +synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+PureToneSynthesizer ..|> NoteSynthesizer
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
@@ -169,16 +194,16 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
 | Representation of a note's pitch (name + octave)       |                             |           |
-| Representation of a note/silence value                 |                             |           |
-| Representation of a musical note                       |                             |           |
-| Representation of a silence                            |                             |           |
+| Representation of a note/silence value                 |                             |Ailyas - Romain           |
+| Representation of a musical note                       |                             |Ailyas           |
+| Representation of a silence                            |                             |Romain           |
 | Representation of a point on a note                    |                             |           |
 | Representation of a tie between notes                  |                             |           |
 | Representation of a staff                              |                             |           |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
 | Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |           |
+| Generation of the "pure" sound for a note              |                             |Ninon           |
 | Addition of harmonics to the sound of a note           |                             |           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
@@ -197,7 +222,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 
 This project has been developed by:
 
-- Your Name Here
-- Your Name Here
-- Your Name Here
-- Your Name Here
+- Ninon Lefebvre
+- Romain Delelis
+- Mathys Gaspard
+- Ailyas Filali
