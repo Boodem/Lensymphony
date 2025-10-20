@@ -81,8 +81,19 @@ interface AbstractNoteFactory {
     + {abstract} createTiedNotes(notes: List<Note>): Note
 }
 
+class NoteFactory{
+    +  createRest(value: NoteValue): null
+    +  createNote(pitch: NotePitch, value: NoteValue): Note
+    +  createDottedNote(note: Note): null
+    +  createFermataOn(note: Note): null
+    +  createTiedNotes(notes: Note[]): null
+    +  createTiedNotes(notes: List<Note>): null
+}
+
+
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
+NoteFactory <|.. AbstractNoteFactory
 
 ' ------- '
 ' Parsing '
