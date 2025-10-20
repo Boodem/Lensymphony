@@ -5,9 +5,9 @@
  * Tous droits réservés.
  */
 
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
  * Le type PureToneSynthesizer

@@ -6,11 +6,14 @@
  */
 
 package fr.univartois.butinfo.lensymphony.notes;
+import fr.univartois.butinfo.lensymphony.synthesizer.PureToneSynthesizer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+
+
 
 /**
  * Le type PureToneSynthesizerTest
