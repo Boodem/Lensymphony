@@ -18,18 +18,16 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  */
 public class PureToneSynthesizer implements NoteSynthesizer {
     
-    // unique instance of the synthesizer
-    private static PureToneSynthesizer instance;
-
-    // private constructor to prevent external instantiation
+ // private constructor to prevent external instantiation
     private PureToneSynthesizer() {}
+    
+    // unique instance of the synthesizer
+    private static final  PureToneSynthesizer INSTANCE=new PureToneSynthesizer();
+    
 
     // returns the unique instance
     public static PureToneSynthesizer getInstance() {
-        if (instance == null) {
-            instance = new PureToneSynthesizer();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     /*
