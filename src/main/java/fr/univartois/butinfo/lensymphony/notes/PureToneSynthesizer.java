@@ -21,12 +21,6 @@ public class PureToneSynthesizer implements NoteSynthesizer {
     /*
      * Computes the audio samples for a given note.
      *
-     * @param note The note to synthesize.
-     * @param tempo The tempo in beats per minute (BPM).
-     * @param volume The volume level for the note (0.0 to 1.0).
-     *
-     * @return An array of audio sample representing the synthesized note.
-     *
      * @see fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer#synthesize(fr.univartois.butinfo.lensymphony.notes.Note, int, double)
      */
     @Override
