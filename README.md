@@ -82,7 +82,7 @@ interface AbstractNoteFactory {
 }
 
 class NoteFactory{
-    +  createRest(value: NoteValue): null
+    +  createRest(value: NoteValue): Note
     +  createNote(pitch: NotePitch, value: NoteValue): Note
     +  createDottedNote(note: Note): null
     +  createFermataOn(note: Note): null
