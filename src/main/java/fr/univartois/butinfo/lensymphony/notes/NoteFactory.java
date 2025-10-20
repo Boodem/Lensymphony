@@ -9,6 +9,17 @@ import java.util.List;
  * 
  */
 public class NoteFactory implements AbstractNoteFactory{
+    
+    private static NoteFactory instance;
+
+    private NoteFactory() {}
+
+    public static NoteFactory getInstance() {
+        if (instance == null) {
+            instance = new NoteFactory();
+        }
+        return instance;
+    }
 	
 	/**
 

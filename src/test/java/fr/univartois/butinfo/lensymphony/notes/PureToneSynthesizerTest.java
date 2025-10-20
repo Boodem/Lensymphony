@@ -1,76 +1,63 @@
-/**
- * Ce fichier fait partie du projet lensymphony.
- *
- * (c) 2025 lefeb
- * Tous droits réservés.
- */
-
 package fr.univartois.butinfo.lensymphony.notes;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureToneSynthesizer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-
+import fr.univartois.butinfo.lensymphony.synthesizer.PureToneSynthesizer;
 
 /**
- * Le type PureToneSynthesizerTest
- *
- * @author lefeb
- *
- * @version 0.1.0
+ * Unit tests for the PureToneSynthesizer singleton.
  */
 public class PureToneSynthesizerTest {
-    
+
     @Test
     void testSynthesizeLength() {
-        PureToneSynthesizer synth = new PureToneSynthesizer();
+        PureToneSynthesizer synth = PureToneSynthesizer.getInstance();
 
-        // Note suffisamment longue pour générer des échantillons
-        Note note = new ImplementNote(NotePitch.of(PitchClass.A, 4), NoteValue.WHOLE); // Whole note
+        // Whole note, 4 beats
+        Note note = new ImplementNote(NotePitch.of(PitchClass.A, 4), NoteValue.WHOLE);
 
         double[] samples = synth.synthesize(note, 120, 1.0);
 
         int expectedSamples = (int) (PureToneSynthesizer.SAMPLE_RATE * (note.getDuration(120) / 1000.0));
-        assertEquals(expectedSamples, samples.length, "Le nombre d'échantillons est incorrect");
+        assertEquals(expectedSamples, samples.length, "Sample count is incorrect");
     }
 
     @Test
     void testSynthesizeVolume() {
-        PureToneSynthesizer synth = new PureToneSynthesizer();
+        PureToneSynthesizer synth = PureToneSynthesizer.getInstance();
 
-        Note note = new ImplementNote(NotePitch.of(PitchClass.C, 4), NoteValue.HALF); // Half note
+        Note note = new ImplementNote(NotePitch.of(PitchClass.C, 4), NoteValue.HALF);
         double volume = 0.5;
         double[] samples = synth.synthesize(note, 120, volume);
 
         for (double sample : samples) {
-            assertTrue(Math.abs(sample) <= volume, "Amplitude dépasse le volume demandé");
+            assertTrue(Math.abs(sample) <= volume, "Sample exceeds given volume");
         }
     }
 
     @Test
     void testSynthesizeZeroVolume() {
-        PureToneSynthesizer synth = new PureToneSynthesizer();
+        PureToneSynthesizer synth = PureToneSynthesizer.getInstance();
 
-        Note note = new ImplementNote(NotePitch.of(PitchClass.E, 4), NoteValue.QUARTER); // Quarter note
+        Note note = new ImplementNote(NotePitch.of(PitchClass.E, 4), NoteValue.QUARTER);
         double[] samples = synth.synthesize(note, 120, 0.0);
 
         for (double sample : samples) {
-            assertEquals(0.0, sample, 1e-9, "Tous les échantillons doivent être nuls pour volume=0");
+            assertEquals(0.0, sample, 1e-9, "All samples must be zero for zero volume");
         }
     }
 
     @Test
     void testFirstSampleIsZero() {
-        PureToneSynthesizer synth = new PureToneSynthesizer();
+        PureToneSynthesizer synth = PureToneSynthesizer.getInstance();
 
         Note note = new ImplementNote(NotePitch.of(PitchClass.A, 4), NoteValue.WHOLE);
         double[] samples = synth.synthesize(note, 120, 1.0);
 
-        assertEquals(0.0, samples[0], 1e-9, "Le premier échantillon doit être zéro");
+        assertEquals(0.0, samples[0], 1e-9, "First sample should be zero");
     }
 
 }
-
