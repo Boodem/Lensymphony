@@ -225,9 +225,13 @@ class PureToneSynthesizer {
 
 enum Instrument {
     + PURE_TONE
+    + PIANO
+    + VIOLIN
+    + SYNTH_PAD
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
+
 
 Instrument --> NoteSynthesizer
 
