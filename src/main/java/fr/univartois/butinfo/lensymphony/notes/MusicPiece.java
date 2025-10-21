@@ -1,3 +1,10 @@
+/**
+ * Ce fichier fait partie du projet lensymphony.
+ *
+ * (c) 2025 lefeb
+ * Tous droits réservés.
+ */
+
 package fr.univartois.butinfo.lensymphony.notes;
 
 import java.util.ArrayList;
@@ -5,63 +12,58 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * The {@code MusicPiece} class represents a complete musical piece,
- * composed of one or more {@link Staff} objects and a global tempo.
+ * Représente un morceau complet composé de plusieurs portées et d’un tempo.
  *
- * It implements the {@link Iterable} interface to allow easy traversal
- * of its staffs.
+ * Cette classe implémente le patron de conception Itérateur afin de pouvoir
+ * parcourir les différentes portées d’un morceau.
  *
- * @author Romain Delelis
+ * @author Ninon Lefebvre
+ * @version 0.1.0
  */
 public class MusicPiece implements Iterable<Staff> {
 
     /**
-     * The tempo of this piece, in beats per minute (BPM).
+     * Le tempo du morceau (en battements par minute, BPM).
      */
     private final int tempo;
 
     /**
-     * The list of staffs (one per instrument) that make up this piece.
+     * La liste des portées qui composent le morceau.
      */
-    private final List<Staff> staffs = new ArrayList<>();
+    private final List<Staff> staffs;
 
     /**
-     * Creates a new {@code MusicPiece} with the specified tempo.
+     * Crée une nouvelle instance de {@code MusicPiece} avec le tempo spécifié.
      *
-     * @param tempo The tempo of this piece, in BPM. Must be positive.
+     * @param tempo Le tempo du morceau (en BPM).
      */
     public MusicPiece(int tempo) {
-        if (tempo <= 0) {
-            throw new IllegalArgumentException("Tempo must be positive.");
-        }
         this.tempo = tempo;
+        this.staffs = new ArrayList<>();
     }
 
     /**
-     * Adds a staff (instrument track) to this musical piece.
+     * Ajoute une portée au morceau.
      *
-     * @param staff The {@link Staff} to add. Must not be {@code null}.
+     * @param staff La {@link Staff} à ajouter.
      */
     public void addStaff(Staff staff) {
-        if (staff == null) {
-            throw new IllegalArgumentException("Staff cannot be null.");
-        }
         staffs.add(staff);
     }
 
     /**
-     * Returns the tempo of this piece, in beats per minute (BPM).
+     * Retourne le tempo du morceau.
      *
-     * @return The tempo of this musical piece.
+     * @return Le tempo (en BPM).
      */
     public int getTempo() {
         return tempo;
     }
 
     /**
-     * Returns an iterator over the staffs of this piece.
+     * Retourne un itérateur permettant de parcourir les portées du morceau.
      *
-     * @return An {@link Iterator} to traverse the staffs.
+     * @return Un {@link Iterator} sur les {@link Staff}.
      */
     @Override
     public Iterator<Staff> iterator() {
