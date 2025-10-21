@@ -49,7 +49,7 @@ public class NoteFactory implements AbstractNoteFactory{
 	*/
 	@Override
 	public Note createDottedNote(Note note) {
-		return null;
+		return new DottedNote(note);
 	}
 
 	/**
@@ -67,9 +67,9 @@ public class NoteFactory implements AbstractNoteFactory{
 	@param notes The list of notes to tie together.
 	@return {@code null} until implemented.
 	*/
-	@Override
-	public Note createTiedNotes(List<Note> notes) {
-		return null;
-	}
+    @Override
+    public Note createTiedNotes(List<Note> notes) {
+        return new TiedNote(notes);
+    }
 
 }

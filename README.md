@@ -81,6 +81,14 @@ interface AbstractNoteFactory {
     + {abstract} createTiedNotes(notes: List<Note>): Note
 }
 
+class DottedNote {
+    - baseNote: Note
+    + DottedNote(baseNote: Note)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+}
+
+
 class NoteFactory{
     - INSTANCE: NoteFactory
     - NoteFactory()
@@ -110,6 +118,48 @@ class ImplementNote implements Note {
     + getDuration(tempo: int): int
 }
 
+class TiedNote implements Note {
+ - tiedNotes: List<Note>
+ 
+ +TiedNote(tiedNotes: List<Note>)
+ + getFrequency(): double
+ + getDuration(tempo: int): int
+ 
+}
+
+class Staff {
+    - instrument: Instrument
+    - notes: List<Note>
+
+    + Staff(instrument: Instrument, notes: ArrayList<Note>)
+    + getInstrument(): Instrument
+    + addNote(note: Note): void
+    + iterator(): Iterator<Note>
+}
+
+interface Staff {
+}
+
+class MusicPiece {
+    - tempo: int
+    - staffs: List<Staff>
+    + MusicPiece(tempo: int)
+    + addStaff(staff: Staff): void
+    + getTempo(): int
+    + iterator(): Iterator<Staff>
+}
+
+MusicPiece ..|> Iterable
+MusicPiece "1" o-- "*" Staff
+
+
+Staff --> Instrument
+Staff --> Note
+Staff ..|> Iterable
+
+
+
+
 ImplementNote ..|> Note
 ImplementNote --> NotePitch
 ImplementNote --> NoteValue
@@ -117,6 +167,12 @@ Rest ..|> Note
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
 NoteFactory <|.. AbstractNoteFactory
+
+DottedNote ..|> Note
+DottedNote *-- Note
+
+TiedNote ..|> Note
+TiedNote *-- Note
 
 ' ------- '
 ' Parsing '
@@ -166,6 +222,15 @@ class PureToneSynthesizer {
     + getInstance(): PureToneSynthesizer
     +synthesize(note: Note, tempo: int, volume: double): double[]
 }
+
+enum Instrument {
+    + PURE_TONE
+    - synthesizer: NoteSynthesizer
+    + getSynthesizer(): NoteSynthesizer
+}
+
+Instrument --> NoteSynthesizer
+
 
 PureToneSynthesizer ..|> NoteSynthesizer
 SimpleMusicSynthesizer o-- "*" Note
