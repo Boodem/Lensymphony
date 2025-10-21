@@ -231,7 +231,16 @@ enum Instrument {
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
+class HarmonicNote implements NoteSynthesizer {
+    - baseSynth : NoteSynthesizer
+    - numHarmonics : int
 
+    + HarmonicNote(baseSynth: NoteSynthesizer, numHarmonics: int)
+    + synthesize(note: Note, tempo: int, volume: double) : double[]
+}
+
+HarmonicNote --> Note : uses
+HarmonicNote --> NoteSynthesizer : decorates
 
 Instrument --> NoteSynthesizer
 
