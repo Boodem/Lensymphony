@@ -268,14 +268,14 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |Ailyas - Romain           |
 | Representation of a musical note                       |                             |Ailyas           |
 | Representation of a silence                            |                             |Romain           |
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
+| Representation of a point on a note                    |        décorateur                     |Mathys          |
+| Representation of a tie between notes                  |        composite                     | Ailyas          |
+| Representation of a staff                              |       itérateur                      |Ninon           |
 | Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
-| Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |Ninon           |
-| Addition of harmonics to the sound of a note           |                             |           |
+| Representation of a musical piece                      |       itérateur                      | Romain          |
+| Creation of musical elements (notes, silences)         |       singleton                      | Mathys          |
+| Generation of the "pure" sound for a note              |       singleton                      |Ninon           |
+| Addition of harmonics to the sound of a note           |       décorateur                      |Romain           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
@@ -285,7 +285,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the triangle sound                        |                             |           |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
+| Definition of virtual instruments                      |                             | Ninon          |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
