@@ -7,7 +7,6 @@
 
 package fr.univartois.butinfo.lensymphony.notes;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -38,7 +37,7 @@ public class Staff implements Iterable<Note>{
      * @param instrument The instrument associated with this staff.
      * @param notes The list of notes to initialize the staff with.
      */
-    public Staff(Instrument instrument,ArrayList<Note> notes) {
+    public Staff(Instrument instrument,List<Note> notes) {
         this.instrument = instrument;
         this.notes=notes;
     }
