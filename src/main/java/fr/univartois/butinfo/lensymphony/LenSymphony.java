@@ -1,43 +1,16 @@
-/**
- * LenSymphony - A simple music synthesizer library developed in Lens, France.
- * Copyright (c) 2025 Romain Wallon - Université d'Artois.
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to
- * deal in the Software without restriction, including without limitation the
- * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
- * sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
- * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
- * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
- * USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
-
 package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
-
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.MusicPiece;
 import fr.univartois.butinfo.lensymphony.notes.NoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.Staff;
 import fr.univartois.butinfo.lensymphony.synthesizer.Instrument;
-import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureToneSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.SimultaneousVoice;
 
 /**
  * The LenSymphony class provides a simple application to synthesize and play music from a
@@ -52,15 +25,8 @@ public final class LenSymphony {
 
     /**
      * The note factory used to create notes.
-     * TODO: You have to set it with your own implementation.
      */
     private static AbstractNoteFactory noteFactory =  NoteFactory.getInstance();
-
-    /**
-     * The note synthesizer used to synthesize notes.
-     * TODO: You have to set it with your own implementation.
-     */
-    private static NoteSynthesizer noteSynthesizer = PureToneSynthesizer.getInstance();
 
     /**
      * Disables instantiation.
@@ -79,27 +45,38 @@ public final class LenSymphony {
      */
     public static void main(String[] args) throws Exception {
         if (args.length != 1) {
-            // The command line is invalid.
             throw new IllegalArgumentException("MusicXML file is required as single argument");
         }
 
-        // Creating the SAX parser.
+        // Create the SAX parser.
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
 
-        // Parsing the MusicXML file.
+        // Parse the MusicXML file.
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
-        // Creating a musical score from the parsed data.
-        MusicPiece piece = new MusicPiece(handler.getTempo());
-        Staff staff = new Staff (Instrument.PURE_TONE, handler.getNotes());
-        
-        piece.addStaff(staff);
-        // Synthesizing and playing the music.
-        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(piece);
-        musicSynthetizer.synthesize();
-        musicSynthetizer.play();
-    }
+        int tempo = handler.getTempo(); // Get the tempo from the parsed file.
 
+        // Create the composite synthesizer for simultaneous voices.
+        SimultaneousVoice composite = new SimultaneousVoice();
+
+        // For each part (voice/instrument) in the piece, create a synthesizer and add it to the composite.
+        for (var entry : handler.getParts().entrySet()) {
+            String partName = entry.getKey(); // Name of the part (can be used for instrument selection).
+            java.util.List<fr.univartois.butinfo.lensymphony.notes.Note> notes = entry.getValue(); // Notes for this part.
+
+            Instrument instrument = Instrument.PIANO; // Default instrument, can be customized per part.
+            NoteSynthesizer ns = instrument.getSynthesizer(); // Get the synthesizer for the instrument.
+
+            // Create the synthesizer for this voice (uses your constructor: notes + ns)
+            SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns,tempo);
+
+            composite.addVoice(sms); // Add the voice synthesizer to the composite.
+        }
+
+        // Synthesize and play the complete piece with all voices.
+        composite.synthesize(); // Synthesize all voices simultaneously.
+        composite.play(); // Play the complete music.
+    }
 }
