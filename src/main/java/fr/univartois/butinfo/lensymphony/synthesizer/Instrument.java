@@ -20,7 +20,22 @@ public enum Instrument {
     /**
      * Pure tone instrument using the {@link PureToneSynthesizer}.
      */
-    PURE_TONE(PureToneSynthesizer.getInstance());
+    PURE_TONE(PureToneSynthesizer.getInstance()),
+    
+    /**
+     * Piano instrument with 20 harmonics.
+     */
+    PIANO(new HarmonicNote(PureToneSynthesizer.getInstance(), 20)),
+
+    /**
+     * Violin instrument with 18 harmonics.
+     */
+    VIOLIN(new HarmonicNote(PureToneSynthesizer.getInstance(), 18)),
+
+    /**
+     * Synth pad instrument with 25 harmonics.
+     */
+    SYNTH_PAD(new HarmonicNote(PureToneSynthesizer.getInstance(), 25));
 
     /**
      * The synthesizer used by this instrument.

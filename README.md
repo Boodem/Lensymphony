@@ -149,6 +149,18 @@ class MusicPiece {
     + iterator(): Iterator<Staff>
 }
 
+
+class FermataOn implements Note {
+        -note : Note
+        -FERMATA_MULTIPLIER : double = 1.8
+        +FermataOn(note : Note)
+        +getFrequency() : double
+        +getDuration(tempo : int) : int
+}
+
+Note <|.. FermataOn
+FermataOn --> Note
+
 MusicPiece ..|> Iterable
 MusicPiece "1" o-- "*" Staff
 
@@ -225,9 +237,35 @@ class PureToneSynthesizer {
 
 enum Instrument {
     + PURE_TONE
+    + PIANO
+    + VIOLIN
+    + SYNTH_PAD
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
+class HarmonicNote implements NoteSynthesizer {
+    - baseSynth : NoteSynthesizer
+    - numHarmonics : int
+
+    + HarmonicNote(baseSynth: NoteSynthesizer, numHarmonics: int)
+    + synthesize(note: Note, tempo: int, volume: double) : double[]
+}
+
+class SimultaneousVoice implements MusicSynthesizer {
+    - voices: List<MusicSynthesizer>
+    + SimultaneousVoice()
+    + addVoice(voice: MusicSynthesizer): void
+    + synthesize(): void
+    + getSamples(): double[]
+    + getAudioData(): byte[]
+    + play(): void
+    + save(filename: String): void
+    + {static} createCompositeFromPiece(piece: MusicPiece): SimultaneousVoice
+}
+
+
+HarmonicNote --> Note : uses
+HarmonicNote --> NoteSynthesizer : decorates
 
 Instrument --> NoteSynthesizer
 
@@ -268,14 +306,14 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |Ailyas - Romain           |
 | Representation of a musical note                       |                             |Ailyas           |
 | Representation of a silence                            |                             |Romain           |
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
+| Representation of a point on a note                    |        décorateur                     |Mathys          |
+| Representation of a tie between notes                  |        composite                     | Ailyas          |
+| Representation of a staff                              |       itérateur                      |Ninon           |
 | Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
-| Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |Ninon           |
-| Addition of harmonics to the sound of a note           |                             |           |
+| Representation of a musical piece                      |       itérateur                      | Romain          |
+| Creation of musical elements (notes, silences)         |       singleton                      | Mathys          |
+| Generation of the "pure" sound for a note              |       singleton                      |Ninon           |
+| Addition of harmonics to the sound of a note           |       décorateur                      |Romain           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
@@ -285,7 +323,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the triangle sound                        |                             |           |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
+| Definition of virtual instruments                      |                             | Ninon          |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
