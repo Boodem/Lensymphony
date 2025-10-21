@@ -11,7 +11,7 @@ import java.util.List;
  * It implements the {@link Iterable} interface to allow easy traversal
  * of its staffs.
  *
- * @author (your name)
+ * @author Romain Delelis
  */
 public class MusicPiece implements Iterable<Staff> {
 
