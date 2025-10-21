@@ -20,7 +20,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.Instrument;
 /**
  * Tests unitaires de la classe {@link MusicPiece}.
  *
- * @author Ninon Lefebvre
+ * @author Romain Delelis
  * @version 0.1.0
  */
 class MusicPieceTest {

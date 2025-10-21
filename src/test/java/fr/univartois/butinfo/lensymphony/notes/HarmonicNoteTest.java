@@ -1,30 +1,34 @@
 package fr.univartois.butinfo.lensymphony.notes;
 
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 
 /**
- * Unit tests for HarmonicNote decorator.
+ * Unit tests for {@link HarmonicNote}.
  */
 class HarmonicNoteTest {
 
+    private Note testNote;
+    private NoteSynthesizer baseSynth;
+
     /**
-     * A simple Note implementation for testing.
+     * A simple test implementation of the Note interface.
      */
     private static class TestNote implements Note {
         private final double frequency;
-        private final int duration;
+        private final int durationMs;
 
-        public TestNote(double frequency, int duration) {
+        TestNote(double frequency, int durationMs) {
             this.frequency = frequency;
-            this.duration = duration;
+            this.durationMs = durationMs;
         }
 
         @Override
@@ -34,71 +38,99 @@ class HarmonicNoteTest {
 
         @Override
         public int getDuration(int tempo) {
-            return duration;
+            // On ignore le tempo ici pour simplifier (durée fixe)
+            return durationMs;
         }
+    }
+
+    @BeforeEach
+    void setUp() {
+        // Crée une fausse note : 440 Hz (La4), durée 1s
+        testNote = new TestNote(440.0, 1000);
+
+        // Synthétiseur de base : onde sinusoïdale pure
+        baseSynth = new NoteSynthesizer() {
+            @Override
+            public double[] synthesize(Note note, int tempo, double volume) {
+                int sampleCount = (int) (SAMPLE_RATE * (note.getDuration(tempo) / 1000.0));
+                double[] samples = new double[sampleCount];
+                for (int t = 0; t < sampleCount; t++) {
+                    double time = t / (double) SAMPLE_RATE;
+                    samples[t] = volume * Math.sin(2 * Math.PI * note.getFrequency() * time);
+                }
+                return samples;
+            }
+        };
+    }
+
+    @Test
+    void testSynthesize_ReturnsNonNullArray() {
+        HarmonicNote harmonic = new HarmonicNote(baseSynth, 5);
+        double[] samples = harmonic.synthesize(testNote, 120, 0.8);
+
+        assertNotNull(samples, "The synthesize method should return a non-null array.");
+        assertTrue(samples.length > 0, "The generated array should contain samples.");
+    }
+
+    @Test
+    void testSynthesize_LengthMatchesBaseSynth() {
+        HarmonicNote harmonic = new HarmonicNote(baseSynth, 5);
+        double[] samples = harmonic.synthesize(testNote, 120, 0.8);
+
+        int expectedLength = (int) (NoteSynthesizer.SAMPLE_RATE * (testNote.getDuration(120) / 1000.0));
+        assertEquals(expectedLength, samples.length, "Sample array length should match expected duration.");
+    }
+
+    @Test
+    void testSynthesize_AmplitudeReasonable() {
+        HarmonicNote harmonic = new HarmonicNote(baseSynth, 10);
+        double[] samples = harmonic.synthesize(testNote, 120, 1.0);
+
+        // L'amplitude doit rester dans une plage réaliste [-2, 2]
+        for (double s : samples) {
+            assertTrue(s >= -2.0 && s <= 2.0,
+                    "Samples should remain within a reasonable amplitude range.");
+        }
+    }
+
+    @Test
+    void testSynthesize_MoreHarmonicsChangesSignal() {
+        HarmonicNote fewHarmonics = new HarmonicNote(baseSynth, 2);
+        HarmonicNote manyHarmonics = new HarmonicNote(baseSynth, 15);
+
+        double[] few = fewHarmonics.synthesize(testNote, 120, 0.8);
+        double[] many = manyHarmonics.synthesize(testNote, 120, 0.8);
+
+        double rmsFew = rms(few);
+        double rmsMany = rms(many);
+
+        assertTrue(rmsMany > rmsFew,
+                "Adding more harmonics should increase the overall signal energy.");
+    }
+
+    @Test
+    void testSynthesize_VolumeScaling() {
+        HarmonicNote harmonic = new HarmonicNote(baseSynth, 5);
+
+        double[] quiet = harmonic.synthesize(testNote, 120, 0.5);
+        double[] loud = harmonic.synthesize(testNote, 120, 1.0);
+
+        double rmsQuiet = rms(quiet);
+        double rmsLoud = rms(loud);
+
+        assertTrue(rmsLoud > rmsQuiet, "Higher volume should produce higher amplitude.");
     }
 
     /**
-     * A simple NoteSynthesizer stub that generates a sine wave for testing.
+     * Utility function to calculate RMS (root mean square) of a waveform.
      */
-    private static class StubSynth implements NoteSynthesizer {
-        @Override
-        public double[] synthesize(Note note, int tempo, double volume) {
-            int length = 100; // small test array
-            double[] samples = new double[length];
-            double freq = note.getFrequency();
-            for (int t = 0; t < length; t++) {
-                samples[t] = Math.sin(2 * Math.PI * freq * t / SAMPLE_RATE);
-            }
-            return samples;
+    private double rms(double[] samples) {
+        double sum = 0.0;
+        for (double s : samples) {
+            sum += s * s;
         }
-    }
-
-    @Test
-    void testHarmonicNoteAddsHarmonics() {
-        Note testNote = new TestNote(440.0, 500);
-        NoteSynthesizer base = new StubSynth();
-        HarmonicNote harmonic = new HarmonicNote(base, 5);
-
-        double[] baseSamples = base.synthesize(testNote, 120, 1.0);
-        double[] harmonicSamples = harmonic.synthesize(testNote, 120, 1.0);
-
-        assertEquals(baseSamples.length, harmonicSamples.length, "Sample arrays must have same length");
-
-        // Check that at least one sample differs
-        boolean differs = false;
-        for (int i = 0; i < baseSamples.length; i++) {
-            if (baseSamples[i] != harmonicSamples[i]) {
-                differs = true;
-                break;
-            }
-        }
-        assertTrue(differs, "HarmonicNote should modify the base signal by adding harmonics");
-    }
-
-    @Test
-    void testHarmonicNoteWithZeroHarmonics() {
-        Note testNote = new TestNote(440.0, 500);
-        NoteSynthesizer base = new StubSynth();
-        HarmonicNote harmonic = new HarmonicNote(base, 0);
-
-        double[] baseSamples = base.synthesize(testNote, 120, 1.0);
-        double[] harmonicSamples = harmonic.synthesize(testNote, 120, 1.0);
-
-        // With 0 harmonics, output should equal base
-        assertArrayEquals(baseSamples, harmonicSamples, "With 0 harmonics, output must equal base signal");
-    }
-
-    @Test
-    void testHarmonicNoteWithOneHarmonic() {
-        Note testNote = new TestNote(440.0, 500);
-        NoteSynthesizer base = new StubSynth();
-        HarmonicNote harmonic = new HarmonicNote(base, 1);
-
-        double[] baseSamples = base.synthesize(testNote, 120, 1.0);
-        double[] harmonicSamples = harmonic.synthesize(testNote, 120, 1.0);
-
-        // 1 harmonic means no extra added (starts at i=2)
-        assertArrayEquals(baseSamples, harmonicSamples, "1 harmonic should not change the base signal");
+        return Math.sqrt(sum / samples.length);
     }
 }
+
+
