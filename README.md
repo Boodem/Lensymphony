@@ -149,6 +149,18 @@ class MusicPiece {
     + iterator(): Iterator<Staff>
 }
 
+
+class FermataOn implements Note {
+        -note : Note
+        -FERMATA_MULTIPLIER : double = 1.8
+        +FermataOn(note : Note)
+        +getFrequency() : double
+        +getDuration(tempo : int) : int
+}
+
+Note <|.. FermataOn
+FermataOn --> Note
+
 MusicPiece ..|> Iterable
 MusicPiece "1" o-- "*" Staff
 
