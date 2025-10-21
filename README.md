@@ -251,6 +251,19 @@ class HarmonicNote implements NoteSynthesizer {
     + synthesize(note: Note, tempo: int, volume: double) : double[]
 }
 
+class SimultaneousVoice implements MusicSynthesizer {
+    - voices: List<MusicSynthesizer>
+    + SimultaneousVoice()
+    + addVoice(voice: MusicSynthesizer): void
+    + synthesize(): void
+    + getSamples(): double[]
+    + getAudioData(): byte[]
+    + play(): void
+    + save(filename: String): void
+    + {static} createCompositeFromPiece(piece: MusicPiece): SimultaneousVoice
+}
+
+
 HarmonicNote --> Note : uses
 HarmonicNote --> NoteSynthesizer : decorates
 
