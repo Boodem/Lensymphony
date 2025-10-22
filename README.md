@@ -263,6 +263,18 @@ class SimultaneousVoice implements MusicSynthesizer {
     + {static} createCompositeFromPiece(piece: MusicPiece): SimultaneousVoice
 }
 
+class ADSRDecorator {
+    -double attack
+    -double decay
+    -double sustain
+    -double release
+    +ADSRDecorator(NoteSynthesizer baseSynth, double attackTime, double decayTime, double sustainLevel, double releaseTime)
+    +double[] synthesize(Note note, int tempo, double volume)
+}
+
+AbstractSynthesizerDecorator <|-- ADSRDecorator
+ADSRDecorator --> Note : utilise
+
 
 HarmonicNote --> Note : uses
 HarmonicNote --> NoteSynthesizer : decorates
