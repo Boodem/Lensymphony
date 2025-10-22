@@ -59,25 +59,33 @@ public final class LenSymphony {
 
         int tempo = handler.getTempo();
 
-        // Composite synthesizer to play everything together
+        // Composite synthesizer to play all parts simultaneously
         SimultaneousVoice composite = new SimultaneousVoice();
+
+        // Define an array of instruments to assign to parts
+        Instrument[] instruments = { Instrument.VIOLIN, Instrument.PIANO, Instrument.FLUTE, Instrument.GUITAR };
+
+        int instrumentIndex = 0;
 
         // For each part in the piece
         for (var entry : handler.getParts().entrySet()) {
+            String partName = entry.getKey();
             java.util.List<Note> notes = entry.getValue();
 
-            // Add multiple instruments for the same part
-            Instrument[] instruments = { Instrument.VIOLIN, Instrument.PIANO, Instrument.FLUTE };
+            // Assign a single instrument to this part
+            Instrument instrument = instruments[instrumentIndex % instruments.length];
+            NoteSynthesizer ns = instrument.getSynthesizer();
 
-            for (Instrument instrument : instruments) {
-                NoteSynthesizer ns = instrument.getSynthesizer();
-                SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns, tempo);
-                composite.addVoice(sms);
-            }
+            // Create a synthesizer for this part
+            SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns, tempo);
+            composite.addVoice(sms);
+
+            instrumentIndex++; // Move to the next instrument for the next part
         }
 
-        // Synthesize and play all instruments together
+        // Synthesize and play all parts together
         composite.synthesize();
         composite.play();
+    
     }
 }
