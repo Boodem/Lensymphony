@@ -237,12 +237,22 @@ class PureToneSynthesizer {
 
 enum Instrument {
     + PURE_TONE
-    + PIANO
-    + VIOLIN
     + SYNTH_PAD
+    + VIOLIN
+    + GUITAR
+    + PIANO
+    + FLUTE
+    + CELESTA
+    + BASS_GUITAR
+    + PIPE_ORGAN
+    + VIBRAPHONE
+    + TIMPANI
+    + TRUMPET
+    + TROMBONE
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
+
 class HarmonicNote implements NoteSynthesizer {
     - baseSynth : NoteSynthesizer
     - numHarmonics : int
@@ -262,6 +272,41 @@ class SimultaneousVoice implements MusicSynthesizer {
     + save(filename: String): void
     + {static} createCompositeFromPiece(piece: MusicPiece): SimultaneousVoice
 }
+
+class ADSRDecorator {
+    -double attack
+    -double decay
+    -double sustain
+    -double release
+    +ADSRDecorator(NoteSynthesizer baseSynth, double attackTime, double decayTime, double sustainLevel, double releaseTime)
+    +double[] synthesize(Note note, int tempo, double volume)
+}
+abstract class AbstractSynthesizerDecorator {
+    - baseSynth: NoteSynthesizer
+    + AbstractSynthesizerDecorator(baseSynth: NoteSynthesizer)
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class ComplexHarmonicNote {
+    - numHarmonics: int
+    - harmonicFunction: IntUnaryOperator
+    - amplitudeFunction: BiFunction<Integer, Double, Double>
+    + ComplexHarmonicNote(baseSynth: NoteSynthesizer, numHarmonics: int, harmonicFunction: IntUnaryOperator, amplitudeFunction: BiFunction<Integer, Double, Double>)
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class VibratoDecorator {
+    - p: double
+    - v: double
+    + VibratoDecorator(baseSynth: NoteSynthesizer, p: double, v: double)
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+
+ComplexHarmonicNote ..|> AbstractSynthesizerDecorator
+VibratoDecorator ..|> AbstractSynthesizerDecorator
+AbstractSynthesizerDecorator <|-- ADSRDecorator
+ADSRDecorator --> Note : utilise
 
 
 HarmonicNote --> Note : uses
@@ -314,9 +359,9 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Creation of musical elements (notes, silences)         |       singleton                      | Mathys          |
 | Generation of the "pure" sound for a note              |       singleton                      |Ninon           |
 | Addition of harmonics to the sound of a note           |       décorateur                      |Romain           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
+| Application of an ADSR envelope to the sound of a note |          decorator                   |     Mathys      |
+| Application of a vibrato to the sound of a note        |            decorator                 |    Ninon       |
+| Addition of random noise to the sound of a note        |               decorator              |    Ailyas       |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |

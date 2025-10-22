@@ -6,6 +6,7 @@ import javax.xml.parsers.SAXParserFactory;
 
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.notes.NoteFactory;
 import fr.univartois.butinfo.lensymphony.synthesizer.Instrument;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
@@ -56,27 +57,35 @@ public final class LenSymphony {
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
-        int tempo = handler.getTempo(); // Get the tempo from the parsed file.
+        int tempo = handler.getTempo();
 
-        // Create the composite synthesizer for simultaneous voices.
+        // Composite synthesizer to play all parts simultaneously
         SimultaneousVoice composite = new SimultaneousVoice();
 
-        // For each part (voice/instrument) in the piece, create a synthesizer and add it to the composite.
+        // Define an array of instruments to assign to parts
+        Instrument[] instruments =  Instrument.values();
+
+        int instrumentIndex = 0;
+
+        // For each part in the piece
         for (var entry : handler.getParts().entrySet()) {
-            String partName = entry.getKey(); // Name of the part (can be used for instrument selection).
-            java.util.List<fr.univartois.butinfo.lensymphony.notes.Note> notes = entry.getValue(); // Notes for this part.
+            String partName = entry.getKey();
+            java.util.List<Note> notes = entry.getValue();
 
-            Instrument instrument = Instrument.PIANO; // Default instrument, can be customized per part.
-            NoteSynthesizer ns = instrument.getSynthesizer(); // Get the synthesizer for the instrument.
+            // Assign a single instrument to this part
+            Instrument instrument = instruments[instrumentIndex % instruments.length];
+            NoteSynthesizer ns = instrument.getSynthesizer();
 
-            // Create the synthesizer for this voice (uses your constructor: notes + ns)
-            SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns,tempo);
+            // Create a synthesizer for this part
+            SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns, tempo);
+            composite.addVoice(sms);
 
-            composite.addVoice(sms); // Add the voice synthesizer to the composite.
+            instrumentIndex++; // Move to the next instrument for the next part
         }
 
-        // Synthesize and play the complete piece with all voices.
-        composite.synthesize(); // Synthesize all voices simultaneously.
-        composite.play(); // Play the complete music.
+        // Synthesize and play all parts together
+        composite.synthesize();
+        composite.play();
+    
     }
 }

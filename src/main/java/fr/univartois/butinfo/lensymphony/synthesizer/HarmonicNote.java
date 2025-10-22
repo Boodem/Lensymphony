@@ -6,27 +6,27 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * HarmonicNote - A decorator that generates a waveform composed of the base frequency and its harmonics.
  * <p>
  * Implements the mathematical model:
- * <pre>
- * s(t) = (V / n) * sum_{i=1}^{n} (sin(2π * i * f * t) / sqrt(i))
- * </pre>
+ * s(t) = (V / n) * Σ sin(2π * i * f * t) / √i
  * </p>
  *
  * @author Romain
  * @version 0.2.0
  */
-public class HarmonicNote implements NoteSynthesizer {
+public class HarmonicNote extends AbstractSynthesizerDecorator {
 
-    private final NoteSynthesizer baseSynth;
     private final int numHarmonics;
 
     public HarmonicNote(NoteSynthesizer baseSynth, int numHarmonics) {
-        this.baseSynth = baseSynth;
+        super(baseSynth);
+        if (numHarmonics < 1) {
+            throw new IllegalArgumentException("Number of harmonics must be at least 1.");
+        }
         this.numHarmonics = numHarmonics;
     }
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] baseSamples = baseSynth.synthesize(note, tempo, volume);
+        double[] baseSamples = super.synthesize(note, tempo, volume);
         int length = baseSamples.length;
         double[] samples = new double[length];
 
@@ -40,8 +40,7 @@ public class HarmonicNote implements NoteSynthesizer {
                 harmonicSum += Math.sin(2 * Math.PI * i * frequency * time) / Math.sqrt(i);
             }
 
-            // Apply volume and normalization by n
-            samples[t] = (volume / numHarmonics) * harmonicSum;
+            samples[t] = (volume / numHarmonics) * harmonicSum; 
         }
 
         return samples;
