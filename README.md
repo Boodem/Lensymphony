@@ -237,12 +237,22 @@ class PureToneSynthesizer {
 
 enum Instrument {
     + PURE_TONE
-    + PIANO
-    + VIOLIN
     + SYNTH_PAD
+    + VIOLIN
+    + GUITAR
+    + PIANO
+    + FLUTE
+    + CELESTA
+    + BASS_GUITAR
+    + PIPE_ORGAN
+    + VIBRAPHONE
+    + TIMPANI
+    + TRUMPET
+    + TROMBONE
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
+
 class HarmonicNote implements NoteSynthesizer {
     - baseSynth : NoteSynthesizer
     - numHarmonics : int
