@@ -16,49 +16,108 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
  * @version 0.1.0
  */
 public enum Instrument {
-    
-    /**
+
+    /** 
      * Pure tone instrument using the {@link PureToneSynthesizer}.
      */
     PURE_TONE(PureToneSynthesizer.getInstance()),
     
-    /**
-     * Piano instrument with 20 harmonics.
-     */
-    PIANO(new HarmonicNote(PureToneSynthesizer.getInstance(), 20)),
-
-    /**
-     * Violin instrument with 18 harmonics.
-     */
-    VIOLIN(new HarmonicNote(PureToneSynthesizer.getInstance(), 18)),
-
-    /**
+    /** 
      * Synth pad instrument with 25 harmonics.
      */
-    SYNTH_PAD(new HarmonicNote(PureToneSynthesizer.getInstance(), 25));
+    SYNTH_PAD(
+        new ComplexHarmonicNote(
+            PureToneSynthesizer.getInstance(),
+            25,
+            i -> i,
+            (i, t) -> 1.0
+        )
+    ),
+
+    /** 
+     * Violin instrument: 10 harmonics + ADSR + Vibrato
+     */
+    VIOLIN(
+        new VibratoDecorator(
+            new ADSRDecorator(
+                new ComplexHarmonicNote(
+                    PureToneSynthesizer.getInstance(),
+                    10,
+                    i -> i,          // harmonics function
+                    (i, t) -> 1.0    // amplitude function
+                ),
+                0.1, 0.2, 0.7, 0.3 // ADSR a, d, s, r
+            ),
+            0.01, 5.0             // Vibrato p, v
+        )
+    ),
+
+    /** 
+     * Guitar instrument: 8 harmonics + ADSR + Vibrato
+     */
+    GUITAR(
+        new VibratoDecorator(
+            new ADSRDecorator(
+                new ComplexHarmonicNote(
+                    PureToneSynthesizer.getInstance(),
+                    8,
+                    i -> i,           // harmonics function
+                    (i, t) -> 1.5/i   // amplitude function
+                ),
+                0.008, 0.05, 0.2, 2.5 // ADSR a, d, s, r
+            ),
+            0.02, 3.0                // Vibrato p, v
+        )
+    ),
+
+    /**
+     * Piano instrument: 10 harmonics + ADSR
+     */
+    PIANO(
+        new ADSRDecorator(
+            new ComplexHarmonicNote(
+                PureToneSynthesizer.getInstance(),
+                10,
+                i -> i,                  // harmonics function
+                (i, t) -> Math.exp(-2*i*t)/i // amplitude function
+            ),
+            0.01, 0.3, 0.2, 0.5         // ADSR a, d, s, r
+        )
+    ),
+
+    /**
+     * Flute instrument: 5 odd harmonics + ADSR + Noise + Vibrato
+     */
+    FLUTE(
+        new VibratoDecorator(
+            new NoiseSynthesizer(
+                new ADSRDecorator(
+                    new ComplexHarmonicNote(
+                        PureToneSynthesizer.getInstance(),
+                        5,
+                        i -> 2*i - 1,              // odd harmonics only
+                        (i, t) -> 1.0 / Math.pow(3, i-1) // amplitude function
+                    ),
+                    0.09, 0.0, 1.0, 0.3          // ADSR a, d, s, r
+                ),
+                0.003                             // noise amplitude
+            ),
+            0.01, 5.0                             // Vibrato p, v
+        )
+    );
 
     /**
      * The synthesizer used by this instrument.
      */
     private final NoteSynthesizer synthesizer;
 
-    /**
-     * Creates a new Instrument with the given synthesizer.
-     * 
-     * @param synthesizer the {@link NoteSynthesizer} associated with this instrument
-     */
     Instrument(NoteSynthesizer synthesizer) {
         this.synthesizer = synthesizer;
     }
 
-    /**
-     * Returns the synthesizer associated with this instrument.
-     * 
-     * @return the {@link NoteSynthesizer} of this instrument
-     */
     public NoteSynthesizer getSynthesizer() {
         return synthesizer;
     }
-
 }
+
 

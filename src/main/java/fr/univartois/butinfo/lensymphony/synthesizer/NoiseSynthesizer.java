@@ -38,7 +38,7 @@ public class NoiseSynthesizer extends AbstractSynthesizerDecorator {
     public double[] synthesize(Note note, int tempo, double volume) {
         double[] samples = super.synthesize(note, tempo, volume);
         for (int i = 0; i < samples.length; i++) {
-            samples[i] += (random.nextDouble() * 2 - 1) * noiseLevel; // [-noiseLevel, noiseLevel]
+            samples[i] += random.nextDouble(-noiseLevel,noiseLevel); // [-noiseLevel, noiseLevel]
         }
         return samples;
     }
