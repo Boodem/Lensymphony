@@ -271,6 +271,21 @@ class ADSRDecorator {
     +ADSRDecorator(NoteSynthesizer baseSynth, double attackTime, double decayTime, double sustainLevel, double releaseTime)
     +double[] synthesize(Note note, int tempo, double volume)
 }
+abstract class AbstractSynthesizerDecorator {
+    - baseSynth: NoteSynthesizer
+    + AbstractSynthesizerDecorator(baseSynth: NoteSynthesizer)
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class ComplexHarmonicNote {
+    - numHarmonics: int
+    - harmonicFunction: IntUnaryOperator
+    - amplitudeFunction: BiFunction<Integer, Double, Double>
+    + ComplexHarmonicNote(baseSynth: NoteSynthesizer, numHarmonics: int, harmonicFunction: IntUnaryOperator, amplitudeFunction: BiFunction<Integer, Double, Double>)
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+ComplexHarmonicNote ..|> AbstractSynthesizerDecorator
 
 AbstractSynthesizerDecorator <|-- ADSRDecorator
 ADSRDecorator --> Note : utilise
