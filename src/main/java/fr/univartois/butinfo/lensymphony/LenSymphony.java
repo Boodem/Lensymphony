@@ -63,7 +63,7 @@ public final class LenSymphony {
         SimultaneousVoice composite = new SimultaneousVoice();
 
         // Define an array of instruments to assign to parts
-        Instrument[] instruments = { Instrument.VIOLIN, Instrument.PIANO, Instrument.FLUTE, Instrument.GUITAR };
+        Instrument[] instruments =  Instrument.values() ;
 
         int instrumentIndex = 0;
 

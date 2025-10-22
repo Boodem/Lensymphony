@@ -104,6 +104,49 @@ public enum Instrument {
             ),
             0.01, 5.0                             // Vibrato p, v
         )
+    ),
+    SAXOPHONE(
+            new VibratoDecorator(
+                new ADSRDecorator(
+                    new ComplexHarmonicNote(
+                        PureToneSynthesizer.getInstance(),
+                        15,
+                        i -> (i <= 5) ? i : (2 * (i - 5) - 1), 
+                        (i, t) -> 1.0 / Math.pow(i, 0.7) 
+                    ),
+                    0.06, 0.12, 0.9, 0.35 
+                ),
+                0.012, 4.5 
+            )
+        ),
+    
+    /**
+     * Celesta instrument: 8 harmonics + very fast ADSR + fast decay of harmonics.
+     */
+    CELESTA(
+        new ADSRDecorator(
+            new ComplexHarmonicNote(
+                PureToneSynthesizer.getInstance(),
+                8,
+                i -> i,
+                (i, t) -> Math.exp(-1.5 * t) / (i * i) 
+            ),
+            0.005, 0.1, 0.3, 1.0 
+        )
+    ),
+    /**
+     * Electric Bass Guitar: Few lower harmonics + ADSR (pluck sound)
+     */
+    BASS_GUITAR(
+        new ADSRDecorator(
+            new ComplexHarmonicNote(
+                PureToneSynthesizer.getInstance(),
+                5, 
+                i -> i,
+                (i, t) -> Math.exp(-2*i*t) / Math.pow(i, 0.5) 
+            ),
+            0.005, 0.1, 0.4, 0.8 
+        )
     );
 
     /**
