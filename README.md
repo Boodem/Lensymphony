@@ -349,9 +349,9 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Creation of musical elements (notes, silences)         |       singleton                      | Mathys          |
 | Generation of the "pure" sound for a note              |       singleton                      |Ninon           |
 | Addition of harmonics to the sound of a note           |       décorateur                      |Romain           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
+| Application of an ADSR envelope to the sound of a note |          decorator                   |     Mathys      |
+| Application of a vibrato to the sound of a note        |            decorator                 |    Ninon       |
+| Addition of random noise to the sound of a note        |               decorator              |    Ailyas       |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
