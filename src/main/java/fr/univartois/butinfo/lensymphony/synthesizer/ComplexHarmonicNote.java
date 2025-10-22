@@ -22,7 +22,7 @@ public class ComplexHarmonicNote extends AbstractSynthesizerDecorator {
     private final BiFunction<Integer, Double, Double> amplitudeFunction;
 
     public ComplexHarmonicNote(NoteSynthesizer baseSynth,
-                               int numHarmonics,
+                               int numHarmonics, 
                                IntUnaryOperator harmonicFunction,
                                BiFunction<Integer, Double, Double> amplitudeFunction) {
         super(baseSynth);
@@ -40,7 +40,7 @@ public class ComplexHarmonicNote extends AbstractSynthesizerDecorator {
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] baseSamples = baseSynth.synthesize(note, tempo, volume);
+        double[] baseSamples = super.synthesize(note, tempo, volume);
         int length = baseSamples.length;
         double[] samples = new double[length];
 

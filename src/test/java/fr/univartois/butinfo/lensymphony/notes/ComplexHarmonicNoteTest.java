@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * author Romain
  */
-class ComplexHarmonicNoteTest {
+class ComplexHarmonicNoteTest { 
 
     private NoteSynthesizer baseSynth;
     private Note testNote;

@@ -1,5 +1,7 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
+import fr.univartois.butinfo.lensymphony.notes.Note;
+
 /**
  * AbstractSynthesizerDecorator - Base class for decorators that modify the behavior of a NoteSynthesizer.
  * <p>
@@ -28,6 +30,12 @@ public abstract class AbstractSynthesizerDecorator implements NoteSynthesizer {
             throw new NullPointerException("Base synthesizer cannot be null.");
         }
         this.baseSynth = baseSynth;
+    }
+    
+    
+    @Override
+    public double[] synthesize(Note note, int tempo, double volume) {
+    return baseSynth.synthesize(note, tempo, volume);
     }
 
 }
