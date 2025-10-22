@@ -105,20 +105,6 @@ public enum Instrument {
             0.01, 5.0                             // Vibrato p, v
         )
     ),
-    SAXOPHONE(
-            new VibratoDecorator(
-                new ADSRDecorator(
-                    new ComplexHarmonicNote(
-                        PureToneSynthesizer.getInstance(),
-                        15,
-                        i -> (i <= 5) ? i : (2 * (i - 5) - 1), 
-                        (i, t) -> 1.0 / Math.pow(i, 0.7) 
-                    ),
-                    0.06, 0.12, 0.9, 0.35 
-                ),
-                0.012, 4.5 
-            )
-        ),
     
     /**
      * Celesta instrument: 8 harmonics + very fast ADSR + fast decay of harmonics.
@@ -146,6 +132,62 @@ public enum Instrument {
                 (i, t) -> Math.exp(-2*i*t) / Math.pow(i, 0.5) 
             ),
             0.005, 0.1, 0.4, 0.8 
+        )
+    ),
+    /** * Pipe Organ instrument: 15 harmonics + high Sustain ADSR.
+     * Characteristics: stable, rich, sustained sound.
+     */
+    PIPE_ORGAN(
+        new ADSRDecorator(
+            new ComplexHarmonicNote(
+                PureToneSynthesizer.getInstance(),
+                15,         
+                i -> i,      
+                (i, t) -> 1.0 / Math.sqrt(i) 
+            ),
+            0.005, 
+            0.0,  
+            0.95,  
+            0.5   
+        )
+    ),
+
+    /**
+     * Vibraphone instrument: Percussive metal sound with fast ADSR and a very long Release
+     * to simulate the decay of metal bars.
+     */
+    VIBRAPHONE(
+        new ADSRDecorator(
+            new ComplexHarmonicNote(
+                PureToneSynthesizer.getInstance(),
+                10,
+                i -> i,
+               
+                (i, t) -> Math.exp(-0.8 * t) / (i * i) 
+            ),
+            0.003, 
+            0.1,   
+            0.1,   
+            3.5    
+        )
+    ),
+    
+
+
+    /**
+     * Timpani (Timbales) instrument: Percussion with strong fundamental tone and fast decay.
+     * Uses fewer harmonics, fast ADSR, and a simple decay.
+     */
+    TIMPANI(
+        new ADSRDecorator(
+            new ComplexHarmonicNote(
+                PureToneSynthesizer.getInstance(),
+                4,
+                i -> i,
+               
+                (i, t) -> (i == 1 ? 2.0 : 0.5) * Math.exp(-3 * t) / i
+            ),
+            0.01, 0.2, 0.0, 1.5 
         )
     );
 
