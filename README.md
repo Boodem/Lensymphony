@@ -285,8 +285,16 @@ class ComplexHarmonicNote {
     + synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
-ComplexHarmonicNote ..|> AbstractSynthesizerDecorator
+class VibratoDecorator {
+    - p: double
+    - v: double
+    + VibratoDecorator(baseSynth: NoteSynthesizer, p: double, v: double)
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
 
+
+ComplexHarmonicNote ..|> AbstractSynthesizerDecorator
+VibratoDecorator ..|> AbstractSynthesizerDecorator
 AbstractSynthesizerDecorator <|-- ADSRDecorator
 ADSRDecorator --> Note : utilise
 
