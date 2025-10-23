@@ -237,6 +237,12 @@ class PureToneSynthesizer {
 
 enum Instrument {
     + PURE_TONE
+    + CYMBA
+    + BASS_DRUM
+    + TRIANGLE
+    + XYLOPHONE
+    + SNARE_DRUM
+    + TIMPANI
     + SYNTH_PAD
     + VIOLIN
     + GUITAR
@@ -246,9 +252,6 @@ enum Instrument {
     + BASS_GUITAR
     + PIPE_ORGAN
     + VIBRAPHONE
-    + TIMPANI
-    + TRUMPET
-    + TROMBONE
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
@@ -317,7 +320,14 @@ class BassDrum {
     +double[] synthesize(Note note, int tempo, double volume)
 }
 
+class Triangle {
+    - INSTANCE: NoteSynthesizer
+    - Triangle()
+    + getInstance(): NoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
 
+Triangle ..|> NoteSynthesizer
 BassDrum ..|> NoteSynthesizer
 Cymbal ..|> NoteSynthesizer
 
