@@ -32,7 +32,7 @@ public class TriangleTest {
     
     private static final int TEMPO = 120;
 
-    private final Triangle triangle = Triangle.getInstance();
+    private final NoteSynthesizer triangle = Triangle.getInstance();
 
    
 
