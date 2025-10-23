@@ -419,13 +419,13 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of an ADSR envelope to the sound of a note |          decorator                   |     Mathys      |
 | Application of a vibrato to the sound of a note        |            decorator                 |    Ninon       |
 | Addition of random noise to the sound of a note        |               decorator              |    Ailyas       |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |Ailyas           |
-| Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             | Ninon          |
+| Synthesis of the bass drum sound                       |          stratégie - singleton                   |   Mathys        |
+| Synthesis of the snare drum sound                      |        stratégie - singleton                      |  Romain         |
+| Synthesis of the cymbal sound                          |        stratégie - singleton                      |  Mathys         |
+| Synthesis of the triangle sound                        |        stratégie - singleton                      |  Ninon         |
+| Synthesis of the timpani sound                         |        stratégie - singleton                      |Ailyas           |
+| Synthesis of the xylophone sound                       |        stratégie - singleton                      | Romain          |
+| Definition of virtual instruments                      |                             |  Mathys - Ninon        |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
