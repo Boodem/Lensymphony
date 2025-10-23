@@ -302,6 +302,24 @@ class VibratoDecorator {
     + synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
+class Cymbal {
+    -static final NoteSynthesizer INSTANCE
+    -Random random
+    -Cymbal()
+    +static NoteSynthesizer getInstance()
+    +double[] synthesize(Note note, int tempo, double volume)
+}
+
+class BassDrum {
+    -static final NoteSynthesizer INSTANCE
+    -BassDrum()
+    +static NoteSynthesizer getInstance()
+    +double[] synthesize(Note note, int tempo, double volume)
+}
+
+
+BassDrum ..|> NoteSynthesizer
+Cymbal ..|> NoteSynthesizer
 
 ComplexHarmonicNote ..|> AbstractSynthesizerDecorator
 VibratoDecorator ..|> AbstractSynthesizerDecorator
