@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import static org.junit.jupiter.api.Assertions.*;
 

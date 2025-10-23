@@ -237,6 +237,12 @@ class PureToneSynthesizer {
 
 enum Instrument {
     + PURE_TONE
+    + CYMBA
+    + BASS_DRUM
+    + TRIANGLE
+    + XYLOPHONE
+    + SNARE_DRUM
+    + TIMPANI
     + SYNTH_PAD
     + VIOLIN
     + GUITAR
@@ -246,9 +252,6 @@ enum Instrument {
     + BASS_GUITAR
     + PIPE_ORGAN
     + VIBRAPHONE
-    + TIMPANI
-    + TRUMPET
-    + TROMBONE
     - synthesizer: NoteSynthesizer
     + getSynthesizer(): NoteSynthesizer
 }
@@ -302,6 +305,31 @@ class VibratoDecorator {
     + synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
+class Cymbal {
+    -static final NoteSynthesizer INSTANCE
+    -Random random
+    -Cymbal()
+    +static NoteSynthesizer getInstance()
+    +double[] synthesize(Note note, int tempo, double volume)
+}
+
+class BassDrum {
+    -static final NoteSynthesizer INSTANCE
+    -BassDrum()
+    +static NoteSynthesizer getInstance()
+    +double[] synthesize(Note note, int tempo, double volume)
+}
+
+class Triangle {
+    - INSTANCE: NoteSynthesizer
+    - Triangle()
+    + getInstance(): NoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+Triangle ..|> NoteSynthesizer
+BassDrum ..|> NoteSynthesizer
+Cymbal ..|> NoteSynthesizer
 
 ComplexHarmonicNote ..|> AbstractSynthesizerDecorator
 VibratoDecorator ..|> AbstractSynthesizerDecorator
@@ -318,6 +346,35 @@ Instrument --> NoteSynthesizer
 PureToneSynthesizer ..|> NoteSynthesizer
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
+
+class TimpaniSynthesizer implements NoteSynthesizer {
+    - INSTANCE: NoteSynthesizer
+    - TimpaniSynthesizer()
+    + static getInstance(): NoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+TimpaniSynthesizer ..|> NoteSynthesizer
+
+class SnareDrumSynthesizer {
+    - static SnareDrumSynthesizer instance
+    - Random random
+    + static getInstance(): SnareDrumSynthesizer
+    + synthesize(Note, int, double): double[]
+}
+
+class XylophoneSynthesizer {
+    - static XylophoneSynthesizer instance
+    - Random random
+    - static final int NUM_HARMONICS
+    + static getInstance(): XylophoneSynthesizer
+    + synthesize(Note, int, double): double[]
+}
+
+NoteSynthesizer <|.. SnareDrumSynthesizer
+NoteSynthesizer <|.. XylophoneSynthesizer
+
+
+
 
 ' ------------ '
 ' Main classes '
@@ -362,13 +419,13 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of an ADSR envelope to the sound of a note |          decorator                   |     Mathys      |
 | Application of a vibrato to the sound of a note        |            decorator                 |    Ninon       |
 | Addition of random noise to the sound of a note        |               decorator              |    Ailyas       |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
-| Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             | Ninon          |
+| Synthesis of the bass drum sound                       |          stratégie - singleton                   |   Mathys        |
+| Synthesis of the snare drum sound                      |        stratégie - singleton                      |  Romain         |
+| Synthesis of the cymbal sound                          |        stratégie - singleton                      |  Mathys         |
+| Synthesis of the triangle sound                        |        stratégie - singleton                      |  Ninon         |
+| Synthesis of the timpani sound                         |        stratégie - singleton                      |Ailyas           |
+| Synthesis of the xylophone sound                       |        stratégie - singleton                      | Romain          |
+| Definition of virtual instruments                      |                             |  Mathys - Ninon        |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
