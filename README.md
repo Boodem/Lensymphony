@@ -355,6 +355,25 @@ class TimpaniSynthesizer implements NoteSynthesizer {
 }
 TimpaniSynthesizer ..|> NoteSynthesizer
 
+class SnareDrumSynthesizer {
+    - static SnareDrumSynthesizer instance
+    - Random random
+    + static getInstance(): SnareDrumSynthesizer
+    + synthesize(Note, int, double): double[]
+}
+
+class XylophoneSynthesizer {
+    - static XylophoneSynthesizer instance
+    - Random random
+    - static final int NUM_HARMONICS
+    + static getInstance(): XylophoneSynthesizer
+    + synthesize(Note, int, double): double[]
+}
+
+NoteSynthesizer <|.. SnareDrumSynthesizer
+NoteSynthesizer <|.. XylophoneSynthesizer
+
+
 
 
 ' ------------ '
