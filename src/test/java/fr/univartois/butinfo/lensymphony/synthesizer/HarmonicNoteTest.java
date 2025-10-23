@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 

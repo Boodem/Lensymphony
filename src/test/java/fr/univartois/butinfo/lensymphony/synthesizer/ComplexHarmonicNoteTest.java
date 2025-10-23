@@ -1,5 +1,6 @@
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 
+import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexHarmonicNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 

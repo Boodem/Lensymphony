@@ -1,10 +1,14 @@
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
 import fr.univartois.butinfo.lensymphony.notes.ImplementNote;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.NotePitch;
+import fr.univartois.butinfo.lensymphony.notes.NoteValue;
+import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 import fr.univartois.butinfo.lensymphony.synthesizer.ADSRDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 /**

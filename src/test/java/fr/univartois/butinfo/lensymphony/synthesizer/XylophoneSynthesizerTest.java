@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -7,12 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import fr.univartois.butinfo.lensymphony.synthesizer.SnareDrumSynthesizer;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneSynthesizer;
 
 /**
- * Unit tests for SnareDrumSynthesizer.
- */ 
-class SnareDrumSynthesizerTest { 
+ * Unit tests for XylophoneSynthesizer.
+ */
+class XylophoneSynthesizerTest {
 
     private static final class DummyNote implements Note {
         private final double frequency;
@@ -30,19 +31,19 @@ class SnareDrumSynthesizerTest {
 
         @Override
         public int getDuration(int tempo) {
-            return durationMs;
+            return durationMs; 
         }
     }
 
     @Test
     void testSingleton() {
-        assertSame(SnareDrumSynthesizer.getInstance(), SnareDrumSynthesizer.getInstance());
+        assertSame(XylophoneSynthesizer.getInstance(), XylophoneSynthesizer.getInstance());
     }
 
     @Test
-    void testSynthesizeGeneratesSamples() {
-        Note note = new DummyNote(440.0, 200); // frequency ignored by snare, duration 200 ms
-        double[] samples = SnareDrumSynthesizer.getInstance().synthesize(note, 120, 0.8);
+    void testSynthesizeProducesValidSamples() {
+        Note note = new DummyNote(523.25, 500); // C5, 500 ms
+        double[] samples = XylophoneSynthesizer.getInstance().synthesize(note, 100, 1.0);
 
         assertNotNull(samples);
         assertTrue(samples.length > 0, "Samples should have positive length");
@@ -53,7 +54,8 @@ class SnareDrumSynthesizerTest {
                 nonZero = true;
                 break;
             }
+            assertTrue(Double.isFinite(s), "Sample must be finite");
         }
-        assertTrue(nonZero, "Generated samples should not be all zero (noise expected)");
+        assertTrue(nonZero, "Generated samples should contain non-zero values");
     }
 }
