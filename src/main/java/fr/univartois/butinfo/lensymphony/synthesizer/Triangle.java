@@ -16,17 +16,19 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  *
  * @version 0.1.0
  */
-public class Triangle implements NoteSynthesizer {
+public final class Triangle implements NoteSynthesizer {
+    
+    
+    
+    /**
+     * The unique instance of the {@link Triangle} synthesizer.
+     */
+    private static final  NoteSynthesizer INSTANCE=new Triangle();
     
     /**
      * Private constructor to prevent external instantiation.
      */
     private Triangle() {}
-    
-    /**
-     * The unique instance of the {@link Triangle} synthesizer.
-     */
-    private static final  Triangle INSTANCE=new Triangle();
     
 
     /**
@@ -34,7 +36,7 @@ public class Triangle implements NoteSynthesizer {
      *
      * @return The single instance of {@link Triangle}.
      */
-    public static Triangle getInstance() {
+    public static NoteSynthesizer getInstance() {
         return INSTANCE;
     }
 
@@ -45,14 +47,14 @@ public class Triangle implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        // If it’s a rest, return an empty array
-        if (note.getFrequency() == 0) {
-            return new double[0];
-        }
-
         int duration = note.getDuration(tempo);
         int sampleCount = (int) (SAMPLE_RATE * duration / 1000.0);
         double[] samples = new double[sampleCount];
+        
+        // If it’s a rest, return an empty array
+        if (note.getFrequency() == 0) {
+            return samples;
+        }
 
         int n = 8; // Number of partial frequencies 
 
