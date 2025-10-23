@@ -80,9 +80,7 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-    	if (note.getFrequency()==0) { 
-    		return new double[0];
-    	}
+    	
         int durationMs = note.getDuration(tempo);
         int length = (int) ((durationMs / 1000.0) * SAMPLE_RATE);
         double[] samples = new double[length];
