@@ -30,7 +30,15 @@ import java.util.Random;
  * @version 0.3.0
  */
 public class SnareDrumSynthesizer implements NoteSynthesizer {
+	/**
+     * Attack duration (in seconds). 
+     */
+    private static final double ATTACK_TIME = 0.02;
 
+    /**
+     * Maximum noise amplitude range.
+     */
+    private static final double NOISE_RANGE = 1.0;
     /**
      * The unique instance of this synthesizer (Singleton pattern).
      */
@@ -41,15 +49,7 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
      */
     private final Random random = new Random();
 
-    /**
-     * Attack duration (in seconds).
-     */
-    private static final double ATTACK_TIME = 0.02;
-
-    /**
-     * Maximum noise amplitude range.
-     */
-    private static final double NOISE_RANGE = 1.0;
+    
 
     /**
      * Private constructor (Singleton pattern).
@@ -80,20 +80,27 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-    	if (note.getFrequency()==0) {
+    	if (note.getFrequency()==0) { 
     		return new double[0];
     	}
         int durationMs = note.getDuration(tempo);
         int length = (int) ((durationMs / 1000.0) * SAMPLE_RATE);
         double[] samples = new double[length];
-
+        if (note.getFrequency()==0) {
+    		return samples;
+    	}
         for (int i = 0; i < length; i++) {
             double time = i / (double) SAMPLE_RATE;
 
             // Envelope function e(t)
-            double envelope = (time < ATTACK_TIME)
-                    ? time / ATTACK_TIME
-                    : Math.exp(15 * (ATTACK_TIME - time));
+            double envelope;
+
+            if (time < ATTACK_TIME) {
+                envelope = time / ATTACK_TIME;  // phase d'attaque
+            } else {
+                envelope = Math.exp(15 * (ATTACK_TIME - time));  // phase de décroissance
+            }
+
 
             // White noise between -NOISE_RANGE and +NOISE_RANGE
             samples[i] = volume * envelope * random.nextDouble(-NOISE_RANGE, NOISE_RANGE);

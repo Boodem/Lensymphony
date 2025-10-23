@@ -11,7 +11,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SnareDrumSynthesizer;
 
 /**
  * Unit tests for SnareDrumSynthesizer.
- */
+ */ 
 class SnareDrumSynthesizerTest { 
 
     private static final class DummyNote implements Note {
