@@ -337,6 +337,16 @@ PureToneSynthesizer ..|> NoteSynthesizer
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
+class TimpaniSynthesizer implements NoteSynthesizer {
+    - INSTANCE: NoteSynthesizer
+    - TimpaniSynthesizer()
+    + static getInstance(): NoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+TimpaniSynthesizer ..|> NoteSynthesizer
+
+
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -384,7 +394,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
 | Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
+| Synthesis of the timpani sound                         |                             |Ailyas           |
 | Synthesis of the xylophone sound                       |                             |           |
 | Definition of virtual instruments                      |                             | Ninon          |
 | Synthesis of the ensemble piece sound                  |                             |           |
