@@ -22,7 +22,7 @@ import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 
 
 /**
- * Le type TriangleTest
+ *type TriangleTest
  *
  * @author Ninon Lefebvre
  *
