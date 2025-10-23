@@ -41,7 +41,6 @@ public final class BassDrum implements NoteSynthesizer {
 	 */
 	 @Override
 	 public double[] synthesize(Note note, int tempo, double volume) {	
-		volume = 2;
 		double durationSeconds = note.getDuration(tempo) / 1000.0;
 		int sampleCount = (int) (SAMPLE_RATE * durationSeconds);
 			

@@ -22,6 +22,18 @@ public enum Instrument {
      */
     PURE_TONE(PureToneSynthesizer.getInstance()),
     
+	CYMBAL(Cymbal.getInstance()),
+
+	BASS_DRUM(BassDrum.getInstance()),
+	
+	TRIANGLE(Triangle.getInstance()),
+	
+	XYLOPHONE(XylophoneSynthesizer.getInstance()),
+	
+	SNARE_DRUM(SnareDrumSynthesizer.getInstance()),
+	
+	TIMPANI(TimpaniSynthesizer.getInstance()),
+    
     /** 
      * Synth pad instrument with 25 harmonics.
      */
@@ -170,26 +182,10 @@ public enum Instrument {
             0.1,   
             3.5    
         )
-    ),
+    );
     
 
 
-    /**
-     * Timpani (Timbales) instrument: Percussion with strong fundamental tone and fast decay.
-     * Uses fewer harmonics, fast ADSR, and a simple decay.
-     */
-    TIMPANI(
-        new ADSRDecorator(
-            new ComplexHarmonicNote(
-                PureToneSynthesizer.getInstance(),
-                4,
-                i -> i,
-               
-                (i, t) -> (i == 1 ? 2.0 : 0.5) * Math.exp(-3 * t) / i
-            ),
-            0.01, 0.2, 0.0, 1.5 
-        )
-    );
 
     /**
      * The synthesizer used by this instrument.
