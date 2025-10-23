@@ -86,6 +86,8 @@ public final class LenSymphony {
         // Synthesize and play all parts together
         composite.synthesize();
         composite.play();
-    
+
     }
 }
+
+
