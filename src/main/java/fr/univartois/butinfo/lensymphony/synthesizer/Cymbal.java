@@ -15,7 +15,7 @@ public final class Cymbal implements NoteSynthesizer {
 	
     
     // unique instance of the synthesizer
-    private static final  NoteSynthesizer INSTANCE=new Cymbal();
+    private static final  NoteSynthesizer INSTANCE=new Cymbal(); 
     
     /**
      * Random number generator used to produce white noise components.
