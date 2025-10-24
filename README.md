@@ -373,8 +373,13 @@ class XylophoneSynthesizer {
 NoteSynthesizer <|.. SnareDrumSynthesizer
 NoteSynthesizer <|.. XylophoneSynthesizer
 
+class VolumeDecorator {
+    -volumeMultiplier: double
+    +VolumeDecorator(decoratedSynthesizer: NoteSynthesizer, volumeMultiplier: double)
+    +synthesize(note: Note, tempo: int, volume: double): double[]
+}
 
-
+AbstractSynthesizerDecorator <|-- VolumeDecorator
 
 ' ------------ '
 ' Main classes '
