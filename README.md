@@ -373,8 +373,13 @@ class XylophoneSynthesizer {
 NoteSynthesizer <|.. SnareDrumSynthesizer
 NoteSynthesizer <|.. XylophoneSynthesizer
 
+class VolumeDecorator {
+    -volumeMultiplier: double
+    +VolumeDecorator(decoratedSynthesizer: NoteSynthesizer, volumeMultiplier: double)
+    +synthesize(note: Note, tempo: int, volume: double): double[]
+}
 
-
+AbstractSynthesizerDecorator <|-- VolumeDecorator
 
 ' ------------ '
 ' Main classes '
@@ -388,30 +393,35 @@ class Example {
 
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
-    + {static} main(args: String[]): void
+    + {static} start(inputFile: String, outputFile: String, play: boolean, voices: Map<String,String>): void
 }
 
-Example --> AbstractNoteFactory : << uses >>
-Example --> MusicXMLSaxParser : << uses >>
-Example --> NoteSynthesizer : << uses >>
+class LenSymphonyCLI {
+    - inputFile: String
+    - outputFile: String
+    - play: boolean
+    - voices: String[]
+    + run(): void
+    + main(args: String[]): void
+}
+
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
 LenSymphony --> NoteSynthesizer : << uses >>
+LenSymphonyCLI --> LenSymphony : << uses >>
+LenSymphonyCLI --> CommandLine : << uses >>
 ```
 
 ## Feature list
 
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |           |
 | Representation of a note/silence value                 |                             |Ailyas - Romain           |
 | Representation of a musical note                       |                             |Ailyas           |
 | Representation of a silence                            |                             |Romain           |
 | Representation of a point on a note                    |        décorateur                     |Mathys          |
 | Representation of a tie between notes                  |        composite                     | Ailyas          |
 | Representation of a staff                              |       itérateur                      |Ninon           |
-| Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |       itérateur                      | Romain          |
 | Creation of musical elements (notes, silences)         |       singleton                      | Mathys          |
 | Generation of the "pure" sound for a note              |       singleton                      |Ninon           |
@@ -426,8 +436,10 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the timpani sound                         |        stratégie - singleton                      |Ailyas           |
 | Synthesis of the xylophone sound                       |        stratégie - singleton                      | Romain          |
 | Definition of virtual instruments                      |                             |  Mathys - Ninon        |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Synthesis of the ensemble piece sound                  |                             | Ailyas Mathys Ninon Romain          |
+| Command line management                                |                             |  Nin's         |
+| Change the volume of an instrument                                |                             |  Mathys         |
+
 
 ## Team
 
