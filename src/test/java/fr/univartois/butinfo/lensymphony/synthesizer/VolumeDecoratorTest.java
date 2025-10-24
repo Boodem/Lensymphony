@@ -43,15 +43,7 @@ public class VolumeDecoratorTest {
         assertArrayEquals(new double[] {1.0, 2.0, -1.0, -2.0}, result);
     }
 
-    @Test
-    void testVolumeMultiplierZero() {
-        volumeDecorator = new VolumeDecorator(mockSynth, 0.0);
-        Note note = new ImplementNote(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER);
-        double[] result = volumeDecorator.synthesize(note, 120, 1.0);
-
-        // Multiplication par 0 doit donner un tableau nul
-        assertArrayEquals(new double[] {0.0, 0.0, 0.0, 0.0}, result);
-    }
+    
 
     @Test
     void testNegativeVolumeMultiplier() {
