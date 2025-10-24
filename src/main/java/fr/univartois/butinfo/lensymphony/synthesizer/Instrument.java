@@ -28,9 +28,9 @@ public enum Instrument {
 	
 	TRIANGLE(Triangle.getInstance()),
 	
-	XYLOPHONE(XylophoneSynthesizer.getInstance()),
+	XYLOPHONE(new VolumeDecorator(XylophoneSynthesizer.getInstance(),0.5)),
 	
-	SNARE_DRUM(SnareDrumSynthesizer.getInstance()),
+	SNARE_DRUM(new VolumeDecorator(SnareDrumSynthesizer.getInstance(),0.5)),
 	
 	TIMPANI(TimpaniSynthesizer.getInstance()),
     
