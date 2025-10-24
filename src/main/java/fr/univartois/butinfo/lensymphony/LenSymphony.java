@@ -53,7 +53,7 @@ public final class LenSymphony {
         saxParser.parse(new File(inputFile), handler);
 
         // Default instruments for missing voices
-        Instrument[] defaultInstruments = Instrument.values();
+        Instrument[] defaultInstruments = {Instrument.PIANO};
 
         int defaultIndex = 0;
         for (String partId : handler.getParts().keySet()) {
