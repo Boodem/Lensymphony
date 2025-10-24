@@ -17,7 +17,7 @@ public class NoteFactory implements AbstractNoteFactory{
 
     public static NoteFactory getInstance() {
         
-        return INSTANCE;
+        return INSTANCE; 
     }
 	
 	/**
