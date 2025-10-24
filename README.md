@@ -388,16 +388,23 @@ class Example {
 
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
-    + {static} main(args: String[]): void
+    + {static} start(inputFile: String, outputFile: String, play: boolean, voices: Map<String,String>): void
 }
 
-Example --> AbstractNoteFactory : << uses >>
-Example --> MusicXMLSaxParser : << uses >>
-Example --> NoteSynthesizer : << uses >>
+class LenSymphonyCLI {
+    - inputFile: String
+    - outputFile: String
+    - play: boolean
+    - voices: String[]
+    + run(): void
+    + main(args: String[]): void
+}
+
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
 LenSymphony --> NoteSynthesizer : << uses >>
+LenSymphonyCLI --> LenSymphony : << uses >>
+LenSymphonyCLI --> CommandLine : << uses >>
 ```
 
 ## Feature list

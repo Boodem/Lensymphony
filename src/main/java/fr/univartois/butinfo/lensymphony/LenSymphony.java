@@ -1,6 +1,8 @@
 package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
+import java.util.List;
+import java.util.Map;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
@@ -24,74 +26,71 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SimultaneousVoice;
  */
 public final class LenSymphony {
 
-    /**
-     * The note factory used to create notes.
-     */
-    private static AbstractNoteFactory noteFactory =  NoteFactory.getInstance();
+    private static final AbstractNoteFactory noteFactory = NoteFactory.getInstance();
 
-    /**
-     * Disables instantiation.
-     */
     private LenSymphony() {
         throw new AssertionError("No LenSymphony instances for you!");
     }
 
     /**
-     * The main method of the application.
+     * Start music synthesis with given options.
      *
-     * @param args The command line arguments, which must contain exactly the path to the
-     *        MusicXML file to play.
-     *
-     * @throws Exception If any error occurs.
+     * @param inputFile  MusicXML file to read
+     * @param outputFile WAV output file (optional)
+     * @param play       Play in real time
+     * @param voices     Map of voiceId -> instrument (some can be missing)
+     * @throws Exception if an error occurs
      */
-    public static void main(String[] args) throws Exception {
-        if (args.length != 1) {
-            throw new IllegalArgumentException("MusicXML file is required as single argument");
+    public static void start(String inputFile, String outputFile, boolean play, Map<String, String> voices) throws Exception {
+        if (inputFile == null || inputFile.isBlank()) {
+            throw new IllegalArgumentException("MusicXML input file is required");
         }
 
-        // Create the SAX parser.
+        // Create SAX parser
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
-
-        // Parse the MusicXML file.
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
-        saxParser.parse(new File(args[0]), handler);
+        saxParser.parse(new File(inputFile), handler);
 
-        int tempo = handler.getTempo();
+        // Default instruments for missing voices
+        Instrument[] defaultInstruments = {Instrument.PIANO};
 
-        // Composite synthesizer to play all parts simultaneously
-        SimultaneousVoice composite = new SimultaneousVoice();
-
-        // Define an array of instruments to assign to parts
-        Instrument[] instruments =  {Instrument.XYLOPHONE,
-                Instrument.XYLOPHONE,
-                Instrument.TRIANGLE,
-                Instrument.SNARE_DRUM,
-                Instrument.BASS_DRUM,
-                Instrument.CYMBAL};
-
-        int instrumentIndex = 0;
-
-        // For each part in the piece
-        for (var entry : handler.getParts().entrySet()) {
-            String partName = entry.getKey();
-            java.util.List<Note> notes = entry.getValue();
-
-            // Assign a single instrument to this part
-            Instrument instrument = instruments[instrumentIndex % instruments.length];
-            NoteSynthesizer ns = instrument.getSynthesizer();
-
-            // Create a synthesizer for this part
-            SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns, tempo);
-            composite.addVoice(sms);
-
-            instrumentIndex++; // Move to the next instrument for the next part
+        int defaultIndex = 0;
+        for (String partId : handler.getParts().keySet()) {
+            if (voices == null) voices = new java.util.HashMap<>();
+            if (!voices.containsKey(partId)) {
+                voices.put(partId, defaultInstruments[defaultIndex % defaultInstruments.length].name());
+                defaultIndex++;
+            }
         }
 
-        // Synthesize and play all parts together
-        composite.synthesize();
-        composite.play();
+        int tempo = handler.getTempo();
+        SimultaneousVoice composite = new SimultaneousVoice();
 
+        // Create synthesizers for each part
+        for (var entry : handler.getParts().entrySet()) {
+            String partId = entry.getKey();
+            List<Note> notes = entry.getValue();
+
+            Instrument instrument;
+            try {
+                instrument = Instrument.valueOf(voices.get(partId).toUpperCase());
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("Unknown instrument '" + voices.get(partId) + "' for part " + partId);
+            }
+
+            NoteSynthesizer ns = instrument.getSynthesizer();
+            SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(notes, ns, tempo);
+            composite.addVoice(sms);
+        }
+
+        composite.synthesize();
+
+        if (play) composite.play();
+        if (outputFile != null && !outputFile.isBlank()) {
+            composite.save(outputFile);
+            System.out.println("✅ Audio exported to " + outputFile);
+        }
     }
 }
 
