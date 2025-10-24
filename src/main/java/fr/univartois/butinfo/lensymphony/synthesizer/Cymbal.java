@@ -73,7 +73,7 @@ public final class Cymbal implements NoteSynthesizer {
             }
 
             double bruit = random.nextInt(-1,1); 
-            samples[i] = volume * e * bruit * Math.sin(250 * Math.PI * t);
+            samples[i] = volume * e * bruit * Math.sin(4000 * Math.PI * t);
         }
 
         return samples;
